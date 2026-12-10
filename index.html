@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RutaViva: plataforma digital para descubrir destinos turísticos, comparar alojamientos y crear itinerarios personalizados.">
+  <title>RutaViva — Planifica tu viaje ideal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- ENCABEZADO GLOBAL -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"/>
+            <circle cx="12" cy="10" r="2.5"/>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-name">RutaViva</span>
+          <span class="brand-tagline">Descubre • Compara • Organiza</span>
+        </div>
+      </div>
+
+      <!-- Menú de navegación principal (escritorio y tablet) -->
+      <nav class="main-nav" aria-label="Navegación por tipo de viajero">
+        <button type="button" class="nav-btn is-active" data-target="pantalla-jovenes" aria-current="page">
+          Jóvenes viajeros
+        </button>
+        <button type="button" class="nav-btn" data-target="pantalla-familias">
+          Familias
+        </button>
+        <button type="button" class="nav-btn" data-target="pantalla-frecuentes">
+          Viajeros frecuentes
+        </button>
+        <button type="button" class="nav-btn nav-btn-bot" id="btn-ir-rutabot">
+          RutaBot IA
+        </button>
+      </nav>
+
+      <!-- Indicador visual de perfil / favoritos rápidos -->
+      <div class="header-profile">
+        <button type="button" class="profile-pill" id="btn-ver-favoritos-rapido" aria-label="Ir a mis favoritos guardados">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+          <span id="header-fav-count">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BARRA DE ESTADO DEL SISTEMA (HCI: VISIBILIDAD DEL ESTADO) -->
+  <div class="status-bar" role="status" aria-live="polite" aria-atomic="true">
+    <div class="container status-bar-inner">
+      <p id="estado-sistema">Vista activa: <strong>Jóvenes viajeros</strong> — Explora destinos económicos y guarda tus favoritos.</p>
+      <span id="toast-feedback" class="toast-feedback" hidden></span>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido-principal" class="container main-content">
+
+    <!-- =========================================================
+         PANTALLA 1: JÓVENES VIAJEROS
+    ========================================================== -->
+    <section id="pantalla-jovenes" class="segment-view is-visible" aria-labelledby="titulo-jovenes">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="segment-badge">Jóvenes viajeros</span>
+          <h1 id="titulo-jovenes">Descubre tu próxima aventura</h1>
+          <p>Encuentra destinos ajustados a tu presupuesto, actividades recreativas y guarda tus lugares favoritos en un toque.</p>
+        </div>
+
+        <!-- Buscador tipo app con cápsula y filtro circular -->
+        <form id="form-buscar-jovenes" class="search-capsule-wrap" novalidate>
+          <div class="search-capsule">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+            </span>
+            <label for="buscador-destinos" class="sr-only">Buscar destino o actividad</label>
+            <input type="search" id="buscador-destinos" placeholder="Buscar destinos, playa, surf, Cusco...">
+            <button type="submit" class="btn-circle-accent" aria-label="Buscar destinos">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Píldoras de presupuesto (estilo referencia visual) -->
+          <div class="budget-bar">
+            <span class="budget-label">Presupuesto:</span>
+            <div class="pill-group" role="group" aria-label="Filtro de presupuesto">
+              <button type="button" class="filter-pill is-active" data-presupuesto="todos">Todos</button>
+              <button type="button" class="filter-pill" data-presupuesto="250">Económico (≤ $250)</button>
+              <button type="button" class="filter-pill" data-presupuesto="450">Medio (≤ $450)</button>
+              <button type="button" class="filter-pill" data-presupuesto="700">Alto (≤ $700)</button>
+            </div>
+            <button type="button" class="link-reset" id="btn-limpiar-jovenes">Restablecer</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tarjetas de destinos turísticos -->
+      <section class="content-block" aria-labelledby="subtitulo-destinos">
+        <div class="block-header">
+          <div>
+            <h2 id="subtitulo-destinos">Destinos recomendados</h2>
+            <p class="helper-text" id="resumen-resultados-jovenes" aria-live="polite"></p>
+          </div>
+          <span class="stat-pill">Favoritos: <strong id="contador-favoritos">1</strong></span>
+        </div>
+        <div id="grid-destinos" class="card-grid"></div>
+      </section>
+
+      <!-- Favoritos y Recomendaciones inteligentes -->
+      <div class="split-layout">
+        <section id="panel-favoritos-jovenes" class="panel-box" aria-labelledby="subtitulo-favoritos">
+          <div class="block-header">
+            <h2 id="subtitulo-favoritos">Mis destinos favoritos</h2>
+            <button type="button" class="btn btn-small btn-outline" id="btn-vaciar-favoritos">Vaciar</button>
+          </div>
+          <div id="lista-favoritos" class="favorites-list"></div>
+        </section>
+
+        <section class="panel-box" aria-labelledby="subtitulo-recomendaciones-jovenes">
+          <div class="block-header">
+            <h2 id="subtitulo-recomendaciones-jovenes">Recomendaciones inteligentes</h2>
+          </div>
+          <p class="section-intro">Elige un estilo de viaje para descubrir actividades económicas:</p>
+          <div class="pill-group" role="group" aria-label="Filtrar recomendaciones por estilo">
+            <button type="button" class="chip is-active" data-estilo="aventura">Aventura</button>
+            <button type="button" class="chip" data-estilo="playa">Playa y surf</button>
+            <button type="button" class="chip" data-estilo="cultura">Cultura local</button>
+          </div>
+          <div id="lista-recomendaciones-jovenes" class="rec-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 2: FAMILIAS
+    ========================================================== -->
+    <section id="pantalla-familias" class="segment-view" aria-labelledby="titulo-familias" hidden>
+      <div class="hero-card">
+        <div class="hero-top-row">
+          <div class="hero-content">
+            <span class="segment-badge">Familias</span>
+            <h1 id="titulo-familias">Planea unas vacaciones para toda la familia</h1>
+            <p>Filtra alojamientos seguros, compara comodidades lado a lado y diseña un itinerario tranquilo para todas las edades.</p>
+          </div>
+          <div class="hero-metric" aria-live="polite">
+            <span class="metric-label">Seleccionados</span>
+            <strong class="metric-value" id="contador-comparacion">0 / 3</strong>
+          </div>
+        </div>
+
+        <form id="form-buscar-familias" class="filter-bar-modern" novalidate>
+          <div class="field-group field-grow">
+            <label for="buscador-alojamientos">Buscar alojamiento o destino</label>
+            <input type="search" id="buscador-alojamientos" placeholder="Ej. Paracas, Punta Sal, valle, resort...">
+          </div>
+
+          <div class="field-group">
+            <label for="filtro-precio-hotel">Precio por noche</label>
+            <select id="filtro-precio-hotel">
+              <option value="todos">Cualquier precio</option>
+              <option value="120">Hasta $120</option>
+              <option value="180">Hasta $180</option>
+              <option value="260">Hasta $260</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="filtro-seguridad">Seguridad</label>
+            <select id="filtro-seguridad">
+              <option value="todos">Todos los niveles</option>
+              <option value="Certificada 24/7">Certificada 24/7</option>
+              <option value="Alta">Alta</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="filtro-servicio">Servicios</label>
+            <select id="filtro-servicio">
+              <option value="todos">Todos los servicios</option>
+              <option value="Piscina infantil">Piscina infantil</option>
+              <option value="Club infantil">Club infantil</option>
+              <option value="Desayuno incluido">Desayuno incluido</option>
+              <option value="Traslado aeropuerto">Traslado aeropuerto</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-accent">Filtrar</button>
+            <button type="button" class="btn btn-ghost-light" id="btn-limpiar-familias">Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tarjetas de hoteles -->
+      <section class="content-block" aria-labelledby="subtitulo-hoteles">
+        <div class="block-header">
+          <div>
+            <h2 id="subtitulo-hoteles">Alojamientos familiares</h2>
+            <p class="helper-text" id="resumen-resultados-familias" aria-live="polite"></p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-accent" id="btn-comparar-opciones">Comparar opciones</button>
+            <button type="button" class="btn btn-outline" id="btn-limpiar-comparador">Limpiar selección</button>
+          </div>
+        </div>
+        <p id="mensaje-error-comparador" class="error-inline" role="alert" hidden></p>
+        <div id="grid-hoteles" class="card-grid"></div>
+      </section>
+
+      <!-- Comparador de alojamientos -->
+      <section id="seccion-comparador" class="panel-box" aria-labelledby="subtitulo-comparador">
+        <div class="block-header">
+          <h2 id="subtitulo-comparador">Comparador de alojamientos</h2>
+          <span class="stat-pill" id="badge-estado-comparador">0 seleccionados</span>
+        </div>
+        <div id="contenedor-comparador">
+          <p class="empty-state">Marca 2 o 3 hoteles y pulsa <strong>"Comparar opciones"</strong> para evaluar precio, seguridad, ubicación y servicios en una sola tabla.</p>
+        </div>
+      </section>
+
+      <!-- Itinerario familiar -->
+      <section class="panel-box" aria-labelledby="subtitulo-itinerario-familiar">
+        <div class="block-header">
+          <h2 id="subtitulo-itinerario-familiar">Itinerario familiar</h2>
+        </div>
+
+        <form id="form-itinerario-familiar" class="inline-form" novalidate>
+          <div class="field-group">
+            <label for="fam-dia">Día</label>
+            <select id="fam-dia">
+              <option value="Día 1">Día 1</option>
+              <option value="Día 2">Día 2</option>
+              <option value="Día 3">Día 3</option>
+              <option value="Día 4">Día 4</option>
+            </select>
+          </div>
+
+          <div class="field-group field-grow">
+            <label for="fam-actividad">Actividad para la familia</label>
+            <input type="text" id="fam-actividad" placeholder="Ej. Paseo en bote, museo interactivo, cena familiar...">
+          </div>
+
+          <div class="field-group">
+            <label for="fam-edad">Edades</label>
+            <select id="fam-edad">
+              <option value="Todas las edades">Todas las edades</option>
+              <option value="Niños pequeños (3-7)">Niños pequeños (3-7)</option>
+              <option value="Niños y jóvenes (8-16)">Niños y jóvenes (8-16)</option>
+              <option value="Adultos y mayores">Adultos y mayores</option>
+            </select>
+          </div>
+
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-accent">Agregar actividad</button>
+          </div>
+        </form>
+        <p id="error-itinerario-familiar" class="error-inline" role="alert" hidden></p>
+
+        <div id="lista-itinerario-familiar" class="itinerary-list"></div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         PANTALLA 3: VIAJEROS FRECUENTES
+    ========================================================== -->
+    <section id="pantalla-frecuentes" class="segment-view" aria-labelledby="titulo-frecuentes" hidden>
+      <div class="hero-card">
+        <div class="hero-top-row">
+          <div class="hero-content">
+            <span class="segment-badge">Viajeros frecuentes</span>
+            <h1 id="titulo-frecuentes">Organiza todos tus viajes</h1>
+            <p>Controla tu calendario mensual, revisa actividades pendientes, accede a tu historial y gestiona tus itinerarios con rapidez.</p>
+          </div>
+
+          <div class="hero-actions-col">
+            <div class="pending-indicator" aria-live="polite">
+              <span class="metric-label">Actividades pendientes</span>
+              <strong class="metric-value" id="contador-pendientes">0</strong>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="barra-progreso-tareas"></div>
+              </div>
+              <span class="progress-caption" id="texto-progreso-tareas">0% completado</span>
+            </div>
+            <button type="button" class="btn btn-accent btn-large" id="btn-abrir-nuevo-viaje">+ Crear nuevo viaje</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario plegable para crear nuevo viaje -->
+      <section id="panel-nuevo-viaje" class="panel-box panel-highlight" aria-labelledby="subtitulo-nuevo-viaje" hidden>
+        <div class="block-header">
+          <h2 id="subtitulo-nuevo-viaje">Crear nuevo viaje</h2>
+          <button type="button" class="btn btn-small btn-outline" id="btn-cerrar-nuevo-viaje">Cancelar</button>
+        </div>
+        <form id="form-nuevo-viaje" class="inline-form" novalidate>
+          <div class="field-group field-grow">
+            <label for="nuevo-destino">Destino</label>
+            <input type="text" id="nuevo-destino" placeholder="Ej. Santiago de Chile">
+          </div>
+          <div class="field-group">
+            <label for="nueva-fecha-inicio">Inicio</label>
+            <input type="date" id="nueva-fecha-inicio" value="2026-12-18">
+          </div>
+          <div class="field-group">
+            <label for="nueva-fecha-fin">Regreso</label>
+            <input type="date" id="nueva-fecha-fin" value="2026-12-21">
+          </div>
+          <div class="field-group">
+            <label for="nuevo-proposito">Motivo</label>
+            <select id="nuevo-proposito">
+              <option value="Negocios">Negocios</option>
+              <option value="Mixto (Trabajo y ocio)">Mixto (Trabajo y ocio)</option>
+              <option value="Escapada rápida">Escapada rápida</option>
+            </select>
+          </div>
+          <div class="filter-actions">
+            <button type="submit" class="btn btn-accent">Guardar viaje</button>
+          </div>
+        </form>
+        <p id="error-nuevo-viaje" class="error-inline" role="alert" hidden></p>
+      </section>
+
+      <!-- Calendario y Próximos destinos -->
+      <div class="split-layout">
+        <section class="panel-box" aria-labelledby="subtitulo-calendario">
+          <div class="block-header">
+            <h2 id="subtitulo-calendario">Calendario de viajes</h2>
+            <div class="calendar-controls">
+              <button type="button" class="btn btn-small btn-outline" id="btn-mes-anterior" aria-label="Mes anterior">&lsaquo;</button>
+              <strong id="etiqueta-mes-calendario">Diciembre 2026</strong>
+              <button type="button" class="btn btn-small btn-outline" id="btn-mes-siguiente" aria-label="Mes siguiente">&rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+          </div>
+          <div id="grid-calendario" class="calendar-grid" role="grid" aria-label="Calendario mensual de viajes"></div>
+          <div id="detalle-dia-calendario" class="calendar-detail" aria-live="polite">
+            Toca una fecha marcada en turquesa para consultar el viaje programado.
+          </div>
+        </section>
+
+        <section class="panel-box" aria-labelledby="subtitulo-proximos">
+          <div class="block-header">
+            <h2 id="subtitulo-proximos">Próximos destinos</h2>
+            <span class="stat-pill" id="contador-proximos">0 viajes</span>
+          </div>
+          <div id="lista-proximos-viajes" class="trip-list"></div>
+        </section>
+      </div>
+
+      <!-- Itinerarios personalizados + Historial -->
+      <div class="split-layout">
+        <section class="panel-box" aria-labelledby="subtitulo-itinerarios-personalizados">
+          <div class="block-header">
+            <h2 id="subtitulo-itinerarios-personalizados">Itinerarios personalizados</h2>
+            <div class="field-inline">
+              <label for="selector-viaje-itinerario" class="sr-only">Seleccionar viaje</label>
+              <select id="selector-viaje-itinerario"></select>
+            </div>
+          </div>
+
+          <form id="form-tarea-itinerario" class="inline-form" novalidate>
+            <div class="field-group">
+              <label for="tarea-hora">Hora</label>
+              <input type="time" id="tarea-hora" value="09:00">
+            </div>
+            <div class="field-group field-grow">
+              <label for="tarea-descripcion">Nueva actividad o pendiente</label>
+              <input type="text" id="tarea-descripcion" placeholder="Ej. Check-in de vuelo, reunión...">
+            </div>
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-accent">Añadir</button>
+            </div>
+          </form>
+          <p id="error-tarea-itinerario" class="error-inline" role="alert" hidden></p>
+
+          <div id="lista-tareas-personalizadas" class="task-list"></div>
+        </section>
+
+        <section class="panel-box" aria-labelledby="subtitulo-historial">
+          <div class="block-header">
+            <h2 id="subtitulo-historial">Historial de viajes anteriores</h2>
+          </div>
+          <div id="lista-historial-viajes" class="history-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ASISTENTE INTELIGENTE: RUTABOT
+    ========================================================== -->
+    <section id="seccion-rutabot" class="rutabot-section" aria-labelledby="titulo-rutabot">
+      <div class="rutabot-header">
+        <div class="rutabot-title-group">
+          <span class="bot-avatar" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="8" width="18" height="11" rx="3"/>
+              <path d="M12 8V4"/><circle cx="12" cy="3" r="1"/>
+              <circle cx="8.5" cy="13.5" r="1.2" fill="currentColor"/>
+              <circle cx="15.5" cy="13.5" r="1.2" fill="currentColor"/>
+            </svg>
+          </span>
+          <div>
+            <h2 id="titulo-rutabot">RutaBot — Asistente inteligente</h2>
+            <p class="rutabot-subtitle">Destinos y actividades según tus preferencias, presupuesto y tiempo.</p>
+          </div>
+        </div>
+        <span class="bot-safety-badge">Sin reservas automáticas</span>
+      </div>
+
+      <div class="rutabot-body">
+        <aside class="rutabot-prefs" aria-label="Preferencias para RutaBot">
+          <h3>Ajusta tus preferencias</h3>
+          <div class="field-group">
+            <label for="bot-presupuesto">Presupuesto</label>
+            <select id="bot-presupuesto">
+              <option value="económico">Económico (hasta $250)</option>
+              <option value="moderado" selected>Moderado ($250 - $600)</option>
+              <option value="amplio">Amplio (más de $600)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="bot-disponibilidad">Disponibilidad</label>
+            <select id="bot-disponibilidad">
+              <option value="2-3 días">Escapada (2 - 3 días)</option>
+              <option value="4-6 días" selected>Viaje medio (4 - 6 días)</option>
+              <option value="7+ días">Vacaciones largas (7+ días)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="bot-estilo">Preferencia principal</label>
+            <select id="bot-estilo">
+              <option value="aventura">Aventura y naturaleza</option>
+              <option value="familia">Descanso en familia</option>
+              <option value="eficiencia">Viaje organizado / negocios</option>
+              <option value="gastronomia">Cultura y gastronomía</option>
+            </select>
+          </div>
+
+          <p class="bot-disclaimer">
+            <strong>Tú tienes el control:</strong> Puedes revisar, aplicar o descartar cualquier sugerencia. RutaBot nunca realiza reservas ni pagos por su cuenta.
+          </p>
+        </aside>
+
+        <div class="rutabot-chat-area">
+          <!-- Sugerencias rápidas de 1 clic -->
+          <div class="quick-prompts" aria-label="Consultas rápidas para RutaBot">
+            <button type="button" class="quick-prompt-btn" data-prompt="Playa económica para 3 días">Playa económica</button>
+            <button type="button" class="quick-prompt-btn" data-prompt="Actividades seguras para viajar con niños">Plan con niños</button>
+            <button type="button" class="quick-prompt-btn" data-prompt="Itinerario rápido de viaje de negocios">Viaje ejecutivo</button>
+          </div>
+
+          <div id="historial-rutabot" class="chat-feed" aria-live="polite">
+            <article class="chat-message bot-message">
+              <p class="chat-author">RutaBot</p>
+              <p>¡Hola! ¿A dónde te gustaría viajar? Puedo sugerirte destinos y actividades según tu presupuesto y disponibilidad, siempre dejando las decisiones en tus manos.</p>
+            </article>
+
+            <article class="chat-message bot-message">
+              <p class="chat-author">RutaBot • Recomendación de ejemplo</p>
+              <p>Con presupuesto <strong>moderado</strong> y <strong>4-6 días</strong>, te recomiendo <strong>Paracas y Huacachina</strong>:</p>
+              <ul class="bot-suggestion-list">
+                <li><strong>Día 1-2:</strong> Tour a Islas Ballestas y Reserva Nacional de Paracas.</li>
+                <li><strong>Día 3-4:</strong> Oasis de Huacachina con actividades recreativas al atardecer.</li>
+              </ul>
+              <div class="bot-card-actions">
+                <button type="button" class="btn btn-small btn-accent btn-usar-sugerencia" data-destino="Paracas y Huacachina" data-actividad="Tour a Islas Ballestas y Oasis de Huacachina">Usar recomendación</button>
+                <button type="button" class="btn btn-small btn-outline btn-descartar-sugerencia">Descartar</button>
+              </div>
+            </article>
+          </div>
+
+          <form id="form-rutabot" class="chat-form" novalidate>
+            <label for="input-consulta-bot" class="sr-only">Escribe tu consulta para RutaBot</label>
+            <input type="text" id="input-consulta-bot" placeholder="Ej. Busco un destino de montaña barato para el fin de semana...">
+            <button type="submit" class="btn btn-accent">Solicitar recomendaciones</button>
+          </form>
+          <p id="error-rutabot" class="error-inline" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         RESUMEN RÁPIDO INFERIOR (DESTACADO EN MÓVIL / RESPONSIVE)
+    ========================================================== -->
+    <section class="mobile-summary-card" aria-label="Resumen rápido de tu planificación">
+      <div class="mobile-summary-text">
+        <span class="summary-kicker">Tu resumen en RutaViva</span>
+        <p id="resumen-movil-texto">Tienes <strong>1 favorito</strong> y <strong>5 actividades pendientes</strong> listas para revisar.</p>
+      </div>
+      <div class="mobile-summary-actions">
+        <button type="button" class="btn btn-small btn-accent" id="btn-resumen-jovenes">Ver favoritos</button>
+        <button type="button" class="btn btn-small btn-outline" id="btn-resumen-viajes">Ver pendientes</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>RutaViva</strong>
+        <p>Plataforma digital diseñada bajo principios HCI: arquitectura clara, accesibilidad visual, retroalimentación inmediata y control del usuario.</p>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-target="pantalla-jovenes">Jóvenes viajeros</button>
+        <button type="button" class="footer-link-btn" data-target="pantalla-familias">Familias</button>
+        <button type="button" class="footer-link-btn" data-target="pantalla-frecuentes">Viajeros frecuentes</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BARRA DE NAVEGACIÓN INFERIOR FIJA PARA MÓVIL / TABLET -->
+  <nav class="mobile-bottom-nav" aria-label="Navegación rápida móvil">
+    <button type="button" class="bottom-nav-item is-active" data-target="pantalla-jovenes">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+      </svg>
+      <span>Explorar</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-target="pantalla-familias">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/>
+      </svg>
+      <span>Familias</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item" data-target="pantalla-frecuentes">
+      <span class="bottom-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <em class="bottom-badge" id="badge-movil-pendientes">5</em>
+      </span>
+      <span>Viajes</span>
+    </button>
+
+    <button type="button" class="bottom-nav-item bottom-nav-bot" id="btn-movil-rutabot">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="8" width="18" height="11" rx="3"/><path d="M12 8V4"/><circle cx="8.5" cy="13.5" r="1" fill="currentColor"/><circle cx="15.5" cy="13.5" r="1" fill="currentColor"/>
+      </svg>
+      <span>RutaBot</span>
+    </button>
+  </nav>
+
+  <!-- JAVASCRIPT INTEGRADO -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================
+         ILUSTRACIONES SCENIC SVG (SIN DEPENDENCIAS EXTERNAS)
+      ========================================================== */
+      function crearIlustracion(tipo, titulo, subtitulo) {
+        var escenas = {
+          playa:
+            "<defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23196D94'/><stop offset='65%' stop-color='%234EB5C9'/><stop offset='100%' stop-color='%23B8EFE6'/></linearGradient></defs>" +
+            "<rect width='600' height='360' fill='url(%23sky)'/>" +
+            "<circle cx='470' cy='85' r='36' fill='%23FFF7D6' opacity='0.9'/>" +
+            "<path d='M0 215 Q160 195 310 215 T600 205 L600 360 L0 360 Z' fill='%23174A6E' opacity='0.88'/>" +
+            "<path d='M0 250 Q180 232 360 255 T600 245 L600 360 L0 360 Z' fill='%2320B89A'/>" +
+            "<path d='M0 295 Q220 278 420 302 T600 290 L600 360 L0 360 Z' fill='%23F4E7C5'/>" +
+            "<path d='M85 305 Q102 225 112 165' stroke='%23174A6E' stroke-width='9' fill='none' stroke-linecap='round'/>" +
+            "<path d='M112 165 Q70 155 48 182 M112 165 Q148 148 175 172 M112 165 Q138 122 165 130 M112 165 Q80 124 56 138' stroke='%23174A6E' stroke-width='7' fill='none' stroke-linecap='round'/>",
+
+          montana:
+            "<defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23174A6E'/><stop offset='70%' stop-color='%23337CA6'/><stop offset='100%' stop-color='%239EDBD1'/></linearGradient></defs>" +
+            "<rect width='600' height='360' fill='url(%23sky)'/>" +
+            "<circle cx='120' cy='85' r='30' fill='%23FFFFFF' opacity='0.28'/>" +
+            "<polygon points='40,290 190,115 340,290' fill='%231D5D85'/>" +
+            "<polygon points='230,290 410,95 590,290' fill='%23174A6E'/>" +
+            "<polygon points='190,115 162,152 190,145 218,152' fill='%23FFFFFF' opacity='0.88'/>" +
+            "<polygon points='410,95 376,138 410,130 444,138' fill='%23FFFFFF' opacity='0.9'/>" +
+            "<path d='M0 265 Q190 225 380 270 T600 250 L600 360 L0 360 Z' fill='%2320B89A'/>",
+
+          desierto:
+            "<defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23174A6E'/><stop offset='65%' stop-color='%233E82A8'/><stop offset='100%' stop-color='%23F4D9B0'/></linearGradient></defs>" +
+            "<rect width='600' height='360' fill='url(%23sky)'/>" +
+            "<circle cx='460' cy='105' r='40' fill='%23FFE8B3' opacity='0.9'/>" +
+            "<path d='M0 235 Q160 165 340 230 T600 210 L600 360 L0 360 Z' fill='%23D6AE78'/>" +
+            "<path d='M0 275 Q220 215 430 278 T600 265 L600 360 L0 360 Z' fill='%23C0935B'/>" +
+            "<ellipse cx='300' cy='312' rx='125' ry='22' fill='%2320B89A'/>",
+
+          ciudad:
+            "<defs><linearGradient id='sky' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23174A6E'/><stop offset='100%' stop-color='%232E7EA1'/></linearGradient></defs>" +
+            "<rect width='600' height='360' fill='url(%23sky)'/>" +
+            "<circle cx='480' cy='80' r='28' fill='%23FFFFFF' opacity='0.25'/>" +
+            "<rect x='55' y='175' width='75' height='145' rx='6' fill='%23215E87'/>" +
+            "<rect x='145' y='140' width='90' height='180' rx='6' fill='%23123C59'/>" +
+            "<rect x='255' y='165' width='85' height='155' rx='6' fill='%2320B89A'/>" +
+            "<rect x='360' y='130' width='95' height='190' rx='6' fill='%23174A6E'/>" +
+            "<rect x='470' y='185' width='80' height='135' rx='6' fill='%23215E87'/>" +
+            "<path d='M0 295 L600 295 L600 360 L0 360 Z' fill='%23103754'/>"
+        };
+
+        var fondo = escenas[tipo] || escenas.playa;
+        var svg =
+          "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 360'>" +
+          fondo +
+          "<rect x='0' y='258' width='600' height='102' fill='%23103754' opacity='0.62'/>" +
+          "<text x='26' y='305' font-family='sans-serif' font-size='27' font-weight='700' fill='%23FFFFFF'>" + titulo + "</text>" +
+          "<text x='26' y='334' font-family='sans-serif' font-size='15' fill='%23E3F5F1'>" + subtitulo + "</text>" +
+          "</svg>";
+        return "data:image/svg+xml;utf8," + svg;
+      }
+
+      /* =========================================================
+         DATOS DE LOS TRES SEGMENTOS
+      ========================================================== */
+      var destinosJovenes = [
+        {
+          id: "dest-1",
+          nombre: "Playa del Carmen",
+          precio: 450,
+          rating: "4.8",
+          etiqueta: "Playa",
+          descripcion: "Aguas turquesas, cenotes cercanos, hostales modernos y ambiente juvenil vibrante.",
+          imagen: crearIlustracion("playa", "Playa del Carmen", "Caribe • Aventura y mar")
+        },
+        {
+          id: "dest-2",
+          nombre: "Cusco, Perú",
+          precio: 240,
+          rating: "4.9",
+          etiqueta: "Aventura",
+          descripcion: "Rutas de trekking inolvidables, alojamientos accesibles y cultura andina viva.",
+          imagen: crearIlustracion("montana", "Cusco, Perú", "Andes • Trekking e historia")
+        },
+        {
+          id: "dest-3",
+          nombre: "Playas de Máncora",
+          precio: 190,
+          rating: "4.7",
+          etiqueta: "Playa",
+          descripcion: "Destino económico para surf, atardeceres en la costa y escapadas con amigos.",
+          imagen: crearIlustracion("playa", "Máncora", "Surf y sol todo el año")
+        },
+        {
+          id: "dest-4",
+          nombre: "Oasis de Huacachina",
+          precio: 150,
+          rating: "4.8",
+          etiqueta: "Aventura",
+          descripcion: "Fin de semana lleno de adrenalina con sandboard, tubulares y laguna entre dunas.",
+          imagen: crearIlustracion("desierto", "Huacachina", "Dunas • Sandboard y oasis")
+        },
+        {
+          id: "dest-5",
+          nombre: "Cartagena de Indias",
+          precio: 420,
+          rating: "4.7",
+          etiqueta: "Cultura",
+          descripcion: "Ciudad amurallada llena de color, recorridos a pie y gastronomía caribeña.",
+          imagen: crearIlustracion("ciudad", "Cartagena", "Historia • Cultura local")
+        },
+        {
+          id: "dest-6",
+          nombre: "Bariloche, Argentina",
+          precio: 580,
+          rating: "4.9",
+          etiqueta: "Aventura",
+          descripcion: "Lagos cristalinos, kayak recreativo y refugios de montaña para explorar sin prisa.",
+          imagen: crearIlustracion("montana", "Bariloche", "Patagonia • Lagos y nieve")
+        }
+      ];
+
+      var recomendacionesPorEstilo = {
+        aventura: [
+          { titulo: "Sandboard al atardecer en Huacachina", costo: "$25", detalle: "Incluye tabla, instructor local y paseo en buggy." },
+          { titulo: "Caminata guiada a Laguna Humantay", costo: "$35", detalle: "Salida grupal económica desde Cusco con desayuno." }
+        ],
+        playa: [
+          { titulo: "Clase grupal de surf en Máncora", costo: "$20", detalle: "Tabla y guía incluidos en zona de olas suaves." },
+          { titulo: "Snorkel en arrecife y cenote abierto", costo: "$28", detalle: "Equipo completo y transporte desde el centro." }
+        ],
+        cultura: [
+          { titulo: "Free Walking Tour por casco histórico", costo: "$10", detalle: "Recorrido a pie por plazas, murales y miradores." },
+          { titulo: "Ruta de mercados y comida local", costo: "$15", detalle: "Degustación económica recomendada por locales." }
+        ]
+      };
+
+      var hotelesFamilias = [
+        {
+          id: "hot-1",
+          nombre: "Resort Bahía Segura",
+          ubicacion: "Paracas, frente al mar",
+          precio: 165,
+          seguridad: "Certificada 24/7",
+          servicios: ["Piscina infantil", "Club infantil", "Desayuno incluido"],
+          habitaciones: "Suites conectadas hasta 5 personas",
+          imagen: crearIlustracion("playa", "Bahía Segura", "Paracas • Frente al mar")
+        },
+        {
+          id: "hot-2",
+          nombre: "EcoLodge Valle Verde",
+          ubicacion: "Valle Sagrado, zona tranquila",
+          precio: 115,
+          seguridad: "Alta",
+          servicios: ["Desayuno incluido", "Traslado aeropuerto"],
+          habitaciones: "Bungalows amplios con jardín cerrado",
+          imagen: crearIlustracion("montana", "Valle Verde", "Naturaleza y descanso")
+        },
+        {
+          id: "hot-3",
+          nombre: "Hotel Sol y Arena Family",
+          ubicacion: "Punta Sal, acceso a playa",
+          precio: 220,
+          seguridad: "Certificada 24/7",
+          servicios: ["Piscina infantil", "Club infantil", "Desayuno incluido", "Traslado aeropuerto"],
+          habitaciones: "Departamentos familiares equipados",
+          imagen: crearIlustracion("playa", "Sol y Arena", "Punta Sal • Todo cómodo")
+        },
+        {
+          id: "hot-4",
+          nombre: "Posada Centro Familiar",
+          ubicacion: "Arequipa, cerca de parques",
+          precio: 95,
+          seguridad: "Alta",
+          servicios: ["Desayuno incluido", "Traslado aeropuerto"],
+          habitaciones: "Habitaciones cuádruples con cuna",
+          imagen: crearIlustracion("ciudad", "Centro Familiar", "Arequipa • Céntrico")
+        }
+      ];
+
+      /* =========================================================
+         ESTADO GLOBAL
+      ========================================================== */
+      var estado = {
+        pantallaActiva: "pantalla-jovenes",
+        presupuestoActivo: "todos",
+        favoritos: ["dest-2"],
+        estiloRecomendacion: "aventura",
+        hotelesComparar: [],
+        itinerarioFamiliar: [
+          { id: "fam-1", dia: "Día 1", actividad: "Llegada al alojamiento y tarde en piscina infantil", edad: "Todas las edades", completada: true },
+          { id: "fam-2", dia: "Día 2", actividad: "Excursión a reserva natural con guía familiar", edad: "Niños y jóvenes (8-16)", completada: false },
+          { id: "fam-3", dia: "Día 3", actividad: "Taller artesanal y cena tranquila en el malecón", edad: "Todas las edades", completada: false }
+        ],
+        mesCalendario: 11,
+        anioCalendario: 2026,
+        viajeSeleccionadoId: "viaje-1",
+        proximosViajes: [
+          {
+            id: "viaje-1",
+            destino: "Bogotá",
+            inicio: "2026-12-14",
+            fin: "2026-12-16",
+            proposito: "Negocios",
+            tareas: [
+              { id: "t-1", hora: "07:30", texto: "Confirmar check-in y pase de abordar", hecha: true },
+              { id: "t-2", hora: "11:00", texto: "Reunión de planificación regional", hecha: false },
+              { id: "t-3", hora: "18:30", texto: "Cena de cierre en zona financiera", hecha: false }
+            ]
+          },
+          {
+            id: "viaje-2",
+            destino: "Ciudad de México",
+            inicio: "2026-12-27",
+            fin: "2026-12-30",
+            proposito: "Mixto (Trabajo y ocio)",
+            tareas: [
+              { id: "t-4", hora: "09:00", texto: "Coordinar traslado desde aeropuerto", hecha: false },
+              { id: "t-5", hora: "15:00", texto: "Visita a Museo Nacional de Antropología", hecha: false }
+            ]
+          },
+          {
+            id: "viaje-3",
+            destino: "Arequipa",
+            inicio: "2027-01-12",
+            fin: "2027-01-14",
+            proposito: "Escapada rápida",
+            tareas: [
+              { id: "t-6", hora: "08:00", texto: "Preparar equipaje de mano", hecha: false }
+            ]
+          }
+        ],
+        historialViajes: [
+          { id: "hist-1", destino: "Santiago de Chile", fechas: "04 - 07 Nov 2026", motivo: "Conferencia", nota: "Hotel cercano al metro redujo tiempos de traslado." },
+          { id: "hist-2", destino: "Medellín", fechas: "18 - 21 Oct 2026", motivo: "Mixto", nota: "Excelente equilibrio entre agenda y recorrido urbano." },
+          { id: "hist-3", destino: "Quito", fechas: "02 - 05 Sep 2026", motivo: "Negocios", nota: "Llevar abrigo ligero para salidas nocturnas." }
+        ]
+      };
+
+      /* =========================================================
+         UTILIDADES DE INTERFAZ Y NAVEGACIÓN
+      ========================================================== */
+      var toastTimer = null;
+
+      function mostrarFeedback(mensaje) {
+        var toast = document.getElementById("toast-feedback");
+        toast.textContent = mensaje;
+        toast.hidden = false;
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.hidden = true;
+        }, 3500);
+      }
+
+      function contarPendientesTotales() {
+        var pendientes = 0;
+        estado.proximosViajes.forEach(function (v) {
+          v.tareas.forEach(function (t) {
+            if (!t.hecha) pendientes += 1;
+          });
+        });
+        return pendientes;
+      }
+
+      function actualizarResumenGlobal() {
+        var favCount = estado.favoritos.length;
+        var pendCount = contarPendientesTotales();
+
+        document.getElementById("contador-favoritos").textContent = String(favCount);
+        document.getElementById("header-fav-count").textContent = String(favCount);
+        document.getElementById("badge-movil-pendientes").textContent = String(pendCount);
+        document.getElementById("resumen-movil-texto").innerHTML =
+          "Tienes <strong>" + favCount + " favorito" + (favCount === 1 ? "" : "s") +
+          "</strong> y <strong>" + pendCount + " actividad" + (pendCount === 1 ? "" : "es") +
+          " pendiente" + (pendCount === 1 ? "" : "s") + "</strong>.";
+      }
+
+      function cambiarPantalla(idDestino) {
+        var vistas = document.querySelectorAll(".segment-view");
+        var botones = document.querySelectorAll("[data-target]");
+        var textos = {
+          "pantalla-jovenes": "Vista activa: <strong>Jóvenes viajeros</strong> — Explora destinos económicos y guarda tus favoritos.",
+          "pantalla-familias": "Vista activa: <strong>Familias</strong> — Compara alojamientos seguros y diseña tu itinerario.",
+          "pantalla-frecuentes": "Vista activa: <strong>Viajeros frecuentes</strong> — Gestiona tu calendario, historial y pendientes."
+        };
+
+        vistas.forEach(function (vista) {
+          var activa = vista.id === idDestino;
+          vista.hidden = !activa;
+          vista.classList.toggle("is-visible", activa);
+        });
+
+        botones.forEach(function (btn) {
+          var esActivo = btn.getAttribute("data-target") === idDestino;
+          if (btn.classList.contains("nav-btn") || btn.classList.contains("bottom-nav-item")) {
+            btn.classList.toggle("is-active", esActivo);
+            if (esActivo) btn.setAttribute("aria-current", "page");
+            else btn.removeAttribute("aria-current");
+          }
+        });
+
+        estado.pantallaActiva = idDestino;
+        document.getElementById("estado-sistema").innerHTML = textos[idDestino] || "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function irARutaBot() {
+        document.getElementById("seccion-rutabot").scrollIntoView({ behavior: "smooth" });
+        document.getElementById("input-consulta-bot").focus();
+        mostrarFeedback("RutaBot listo para ayudarte.");
+      }
+
+      document.querySelectorAll("[data-target]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          cambiarPantalla(btn.getAttribute("data-target"));
+        });
+      });
+
+      document.getElementById("btn-ir-rutabot").addEventListener("click", irARutaBot);
+      document.getElementById("btn-movil-rutabot").addEventListener("click", irARutaBot);
+
+      document.getElementById("btn-ver-favoritos-rapido").addEventListener("click", function () {
+        cambiarPantalla("pantalla-jovenes");
+        setTimeout(function () {
+          document.getElementById("panel-favoritos-jovenes").scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      });
+
+      document.getElementById("btn-resumen-jovenes").addEventListener("click", function () {
+        cambiarPantalla("pantalla-jovenes");
+        setTimeout(function () {
+          document.getElementById("panel-favoritos-jovenes").scrollIntoView({ behavior: "smooth" });
+        }, 120);
+      });
+
+      document.getElementById("btn-resumen-viajes").addEventListener("click", function () {
+        cambiarPantalla("pantalla-frecuentes");
+      });
+
+      /* =========================================================
+         PANTALLA 1: JÓVENES VIAJEROS
+      ========================================================== */
+      function renderDestinosJovenes() {
+        var texto = document.getElementById("buscador-destinos").value.trim().toLowerCase();
+        var maxPresupuesto = estado.presupuestoActivo;
+        var grid = document.getElementById("grid-destinos");
+        var resumen = document.getElementById("resumen-resultados-jovenes");
+
+        var filtrados = destinosJovenes.filter(function (dest) {
+          var okTexto =
+            !texto ||
+            dest.nombre.toLowerCase().indexOf(texto) !== -1 ||
+            dest.descripcion.toLowerCase().indexOf(texto) !== -1 ||
+            dest.etiqueta.toLowerCase().indexOf(texto) !== -1;
+          var okPrecio = maxPresupuesto === "todos" || dest.precio <= Number(maxPresupuesto);
+          return okTexto && okPrecio;
+        });
+
+        resumen.textContent = "Mostrando " + filtrados.length + " de " + destinosJovenes.length + " destinos.";
+
+        if (filtrados.length === 0) {
+          grid.innerHTML = "<p class='empty-state'>No hay destinos para esa búsqueda. Prueba con otro presupuesto o pulsa Restablecer.</p>";
+          return;
+        }
+
+        grid.innerHTML = filtrados.map(function (dest) {
+          var esFav = estado.favoritos.indexOf(dest.id) !== -1;
+          return (
+            "<article class='card'>" +
+              "<div class='card-media'>" +
+                "<img class='card-img' src=\"" + dest.imagen + "\" alt='Destino turístico " + dest.nombre + "'>" +
+                "<span class='media-badge'>" + dest.etiqueta + "</span>" +
+                "<button type='button' class='heart-fab btn-fav " + (esFav ? "is-fav" : "") + "' data-id='" + dest.id + "' aria-pressed='" + esFav + "' aria-label='" + (esFav ? "Quitar " : "Agregar ") + dest.nombre + " de favoritos'>" +
+                  "<svg width='18' height='18' viewBox='0 0 24 24' fill='" + (esFav ? "currentColor" : "none") + "' stroke='currentColor' stroke-width='2.2'><path d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/></svg>" +
+                "</button>" +
+              "</div>" +
+              "<div class='card-body'>" +
+                "<div class='card-head-row'>" +
+                  "<h3 class='card-title'>" + dest.nombre + "</h3>" +
+                  "<span class='price-strong'>$" + dest.precio + "</span>" +
+                "</div>" +
+                "<p class='card-rating'>★ " + dest.rating + " • Ideal para jóvenes</p>" +
+                "<p class='card-desc'>" + dest.descripcion + "</p>" +
+                "<div class='card-actions'>" +
+                  "<button type='button' class='btn " + (esFav ? "btn-secondary" : "btn-accent") + " btn-fav' data-id='" + dest.id + "' aria-pressed='" + esFav + "'>" +
+                    (esFav ? "En favoritos" : "Agregar a favoritos") +
+                  "</button>" +
+                "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function renderFavoritos() {
+        var contenedor = document.getElementById("lista-favoritos");
+        actualizarResumenGlobal();
+
+        if (estado.favoritos.length === 0) {
+          contenedor.innerHTML = "<p class='empty-state'>Aún no guardaste destinos. Toca el corazón o pulsa \"Agregar a favoritos\".</p>";
+          return;
+        }
+
+        contenedor.innerHTML = estado.favoritos.map(function (id) {
+          var dest = destinosJovenes.find(function (d) { return d.id === id; });
+          if (!dest) return "";
+          return (
+            "<article class='mini-item'>" +
+              "<div>" +
+                "<strong>" + dest.nombre + "</strong>" +
+                "<span class='mini-meta'>$" + dest.precio + " USD • " + dest.etiqueta + "</span>" +
+              "</div>" +
+              "<button type='button' class='btn btn-small btn-outline btn-quitar-fav' data-id='" + dest.id + "'>Quitar</button>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function alternarFavorito(idDestino) {
+        var idx = estado.favoritos.indexOf(idDestino);
+        var dest = destinosJovenes.find(function (d) { return d.id === idDestino; });
+        if (!dest) return;
+
+        if (idx === -1) {
+          estado.favoritos.push(idDestino);
+          mostrarFeedback("\"" + dest.nombre + "\" agregado a favoritos.");
+        } else {
+          estado.favoritos.splice(idx, 1);
+          mostrarFeedback("\"" + dest.nombre + "\" quitado de favoritos.");
+        }
+        renderDestinosJovenes();
+        renderFavoritos();
+      }
+
+      function renderRecomendacionesJovenes() {
+        var lista = recomendacionesPorEstilo[estado.estiloRecomendacion] || [];
+        var contenedor = document.getElementById("lista-recomendaciones-jovenes");
+
+        contenedor.innerHTML = lista.map(function (rec) {
+          return (
+            "<article class='rec-item'>" +
+              "<div>" +
+                "<strong>" + rec.titulo + "</strong>" +
+                "<p class='mini-meta'>" + rec.detalle + "</p>" +
+              "</div>" +
+              "<div class='rec-side'>" +
+                "<span class='price-text'>" + rec.costo + "</span>" +
+                "<button type='button' class='btn btn-small btn-accent btn-preguntar-bot-rec' data-tema='" + rec.titulo + "'>Consultar RutaBot</button>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("form-buscar-jovenes").addEventListener("submit", function (e) {
+        e.preventDefault();
+        renderDestinosJovenes();
+        mostrarFeedback("Búsqueda actualizada.");
+      });
+
+      document.getElementById("buscador-destinos").addEventListener("input", renderDestinosJovenes);
+
+      document.querySelectorAll(".filter-pill[data-presupuesto]").forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          document.querySelectorAll(".filter-pill[data-presupuesto]").forEach(function (p) {
+            p.classList.remove("is-active");
+          });
+          pill.classList.add("is-active");
+          estado.presupuestoActivo = pill.getAttribute("data-presupuesto");
+          renderDestinosJovenes();
+          mostrarFeedback("Filtro de presupuesto aplicado.");
+        });
+      });
+
+      document.getElementById("btn-limpiar-jovenes").addEventListener("click", function () {
+        document.getElementById("buscador-destinos").value = "";
+        estado.presupuestoActivo = "todos";
+        document.querySelectorAll(".filter-pill[data-presupuesto]").forEach(function (p) {
+          p.classList.toggle("is-active", p.getAttribute("data-presupuesto") === "todos");
+        });
+        renderDestinosJovenes();
+        mostrarFeedback("Filtros restablecidos.");
+      });
+
+      document.getElementById("grid-destinos").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-fav");
+        if (btn) alternarFavorito(btn.getAttribute("data-id"));
+      });
+
+      document.getElementById("lista-favoritos").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-quitar-fav");
+        if (btn) alternarFavorito(btn.getAttribute("data-id"));
+      });
+
+      document.getElementById("btn-vaciar-favoritos").addEventListener("click", function () {
+        if (estado.favoritos.length === 0) {
+          mostrarFeedback("No tienes favoritos guardados.");
+          return;
+        }
+        estado.favoritos = [];
+        renderDestinosJovenes();
+        renderFavoritos();
+        mostrarFeedback("Lista de favoritos vaciada.");
+      });
+
+      document.querySelectorAll(".chip[data-estilo]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          document.querySelectorAll(".chip[data-estilo]").forEach(function (c) {
+            c.classList.remove("is-active");
+          });
+          chip.classList.add("is-active");
+          estado.estiloRecomendacion = chip.getAttribute("data-estilo");
+          renderRecomendacionesJovenes();
+        });
+      });
+
+      document.getElementById("lista-recomendaciones-jovenes").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-preguntar-bot-rec");
+        if (!btn) return;
+        var inputBot = document.getElementById("input-consulta-bot");
+        inputBot.value = "Quiero opciones económicas para: " + btn.getAttribute("data-tema");
+        irARutaBot();
+      });
+
+      /* =========================================================
+         PANTALLA 2: FAMILIAS
+      ========================================================== */
+      function renderHotelesFamilias() {
+        var texto = document.getElementById("buscador-alojamientos").value.trim().toLowerCase();
+        var maxPrecio = document.getElementById("filtro-precio-hotel").value;
+        var seguridad = document.getElementById("filtro-seguridad").value;
+        var servicio = document.getElementById("filtro-servicio").value;
+        var grid = document.getElementById("grid-hoteles");
+        var resumen = document.getElementById("resumen-resultados-familias");
+
+        var filtrados = hotelesFamilias.filter(function (h) {
+          var okTexto = !texto || h.nombre.toLowerCase().indexOf(texto) !== -1 || h.ubicacion.toLowerCase().indexOf(texto) !== -1;
+          var okPrecio = maxPrecio === "todos" || h.precio <= Number(maxPrecio);
+          var okSeg = seguridad === "todos" || h.seguridad === seguridad;
+          var okServ = servicio === "todos" || h.servicios.indexOf(servicio) !== -1;
+          return okTexto && okPrecio && okSeg && okServ;
+        });
+
+        resumen.textContent = "Mostrando " + filtrados.length + " de " + hotelesFamilias.length + " alojamientos.";
+
+        if (filtrados.length === 0) {
+          grid.innerHTML = "<p class='empty-state'>No encontramos alojamientos con esos filtros. Pulsa Limpiar para ver todos.</p>";
+          return;
+        }
+
+        grid.innerHTML = filtrados.map(function (h) {
+          var sel = estado.hotelesComparar.indexOf(h.id) !== -1;
+          var serviciosHTML = h.servicios.map(function (s) {
+            return "<span class='service-pill'>" + s + "</span>";
+          }).join("");
+
+          return (
+            "<article class='card " + (sel ? "card-selected" : "") + "'>" +
+              "<div class='card-media'>" +
+                "<img class='card-img' src=\"" + h.imagen + "\" alt='Alojamiento familiar " + h.nombre + "'>" +
+                "<span class='media-badge'>Seguridad: " + h.seguridad + "</span>" +
+              "</div>" +
+              "<div class='card-body'>" +
+                "<div class='card-head-row'>" +
+                  "<h3 class='card-title'>" + h.nombre + "</h3>" +
+                  "<span class='price-strong'>$" + h.precio + "<small>/noche</small></span>" +
+                "</div>" +
+                "<p class='card-location'>" + h.ubicacion + "</p>" +
+                "<p class='card-desc'>" + h.habitaciones + "</p>" +
+                "<div class='service-list'>" + serviciosHTML + "</div>" +
+                "<div class='card-actions'>" +
+                  "<button type='button' class='btn " + (sel ? "btn-secondary" : "btn-outline") + " btn-select-comparar' data-id='" + h.id + "' aria-pressed='" + sel + "'>" +
+                    (sel ? "Seleccionado para comparar" : "Seleccionar para comparar") +
+                  "</button>" +
+                "</div>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function actualizarContadorComparacion() {
+        document.getElementById("contador-comparacion").textContent = estado.hotelesComparar.length + " / 3";
+        document.getElementById("badge-estado-comparador").textContent = estado.hotelesComparar.length + " seleccionados";
+      }
+
+      function renderComparador(mostrarTabla) {
+        var contenedor = document.getElementById("contenedor-comparador");
+        var err = document.getElementById("mensaje-error-comparador");
+        err.hidden = true;
+
+        if (!mostrarTabla) {
+          contenedor.innerHTML = "<p class='empty-state'>Marca 2 o 3 hoteles y pulsa <strong>\"Comparar opciones\"</strong> para evaluar precio, seguridad, ubicación y servicios en una sola tabla.</p>";
+          return;
+        }
+
+        if (estado.hotelesComparar.length < 2) {
+          err.textContent = "Selecciona al menos 2 alojamientos para compararlos.";
+          err.hidden = false;
+          return;
+        }
+
+        var elegidos = estado.hotelesComparar.map(function (id) {
+          return hotelesFamilias.find(function (h) { return h.id === id; });
+        }).filter(Boolean);
+
+        contenedor.innerHTML =
+          "<div class='table-responsive'><table class='compare-table'>" +
+            "<thead><tr><th>Criterio</th>" + elegidos.map(function (h) { return "<th>" + h.nombre + "</th>"; }).join("") + "</tr></thead>" +
+            "<tbody>" +
+              "<tr><td><strong>Precio / noche</strong></td>" + elegidos.map(function (h) { return "<td>$" + h.precio + " USD</td>"; }).join("") + "</tr>" +
+              "<tr><td><strong>Seguridad</strong></td>" + elegidos.map(function (h) { return "<td>" + h.seguridad + "</td>"; }).join("") + "</tr>" +
+              "<tr><td><strong>Ubicación</strong></td>" + elegidos.map(function (h) { return "<td>" + h.ubicacion + "</td>"; }).join("") + "</tr>" +
+              "<tr><td><strong>Habitaciones</strong></td>" + elegidos.map(function (h) { return "<td>" + h.habitaciones + "</td>"; }).join("") + "</tr>" +
+              "<tr><td><strong>Servicios</strong></td>" + elegidos.map(function (h) { return "<td>" + h.servicios.join(", ") + "</td>"; }).join("") + "</tr>" +
+              "<tr><td><strong>Acción</strong></td>" + elegidos.map(function (h) {
+                return "<td><button type='button' class='btn btn-small btn-accent btn-elegir-hotel' data-nombre='" + h.nombre + "'>Agregar al itinerario</button></td>";
+              }).join("") + "</tr>" +
+            "</tbody></table></div>";
+
+        document.getElementById("seccion-comparador").scrollIntoView({ behavior: "smooth" });
+        mostrarFeedback("Comparando " + elegidos.length + " alojamientos.");
+      }
+
+      function renderItinerarioFamiliar() {
+        var lista = document.getElementById("lista-itinerario-familiar");
+        if (estado.itinerarioFamiliar.length === 0) {
+          lista.innerHTML = "<p class='empty-state'>Tu itinerario familiar está vacío.</p>";
+          return;
+        }
+        lista.innerHTML = estado.itinerarioFamiliar.map(function (item) {
+          return (
+            "<article class='itinerary-item " + (item.completada ? "is-done" : "") + "'>" +
+              "<div class='itinerary-info'>" +
+                "<span class='day-pill'>" + item.dia + "</span>" +
+                "<div><strong>" + item.actividad + "</strong><span class='mini-meta'>" + item.edad + "</span></div>" +
+              "</div>" +
+              "<div class='itinerary-actions'>" +
+                "<button type='button' class='btn btn-small btn-outline btn-toggle-fam' data-id='" + item.id + "'>" + (item.completada ? "Pendiente" : "Listo") + "</button>" +
+                "<button type='button' class='btn btn-small btn-outline btn-del-fam' data-id='" + item.id + "'>Quitar</button>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("form-buscar-familias").addEventListener("submit", function (e) {
+        e.preventDefault();
+        renderHotelesFamilias();
+        mostrarFeedback("Filtros familiares aplicados.");
+      });
+
+      ["buscador-alojamientos", "filtro-precio-hotel", "filtro-seguridad", "filtro-servicio"].forEach(function (id) {
+        document.getElementById(id).addEventListener("change", renderHotelesFamilias);
+      });
+      document.getElementById("buscador-alojamientos").addEventListener("input", renderHotelesFamilias);
+
+      document.getElementById("btn-limpiar-familias").addEventListener("click", function () {
+        document.getElementById("buscador-alojamientos").value = "";
+        document.getElementById("filtro-precio-hotel").value = "todos";
+        document.getElementById("filtro-seguridad").value = "todos";
+        document.getElementById("filtro-servicio").value = "todos";
+        renderHotelesFamilias();
+        mostrarFeedback("Filtros restablecidos.");
+      });
+
+      document.getElementById("grid-hoteles").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-select-comparar");
+        if (!btn) return;
+        var id = btn.getAttribute("data-id");
+        var idx = estado.hotelesComparar.indexOf(id);
+
+        if (idx === -1) {
+          if (estado.hotelesComparar.length >= 3) {
+            mostrarFeedback("Máximo 3 alojamientos para comparar.");
+            return;
+          }
+          estado.hotelesComparar.push(id);
+        } else {
+          estado.hotelesComparar.splice(idx, 1);
+        }
+        actualizarContadorComparacion();
+        renderHotelesFamilias();
+      });
+
+      document.getElementById("btn-comparar-opciones").addEventListener("click", function () {
+        renderComparador(true);
+      });
+
+      document.getElementById("btn-limpiar-comparador").addEventListener("click", function () {
+        estado.hotelesComparar = [];
+        actualizarContadorComparacion();
+        renderHotelesFamilias();
+        renderComparador(false);
+        mostrarFeedback("Selección limpiada.");
+      });
+
+      document.getElementById("contenedor-comparador").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-elegir-hotel");
+        if (!btn) return;
+        var nombre = btn.getAttribute("data-nombre");
+        estado.itinerarioFamiliar.unshift({
+          id: "fam-" + Date.now(),
+          dia: "Día 1",
+          actividad: "Check-in familiar en " + nombre,
+          edad: "Todas las edades",
+          completada: false
+        });
+        renderItinerarioFamiliar();
+        mostrarFeedback("\"" + nombre + "\" agregado al itinerario.");
+      });
+
+      document.getElementById("form-itinerario-familiar").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var act = document.getElementById("fam-actividad").value.trim();
+        var err = document.getElementById("error-itinerario-familiar");
+        if (!act) {
+          err.textContent = "Escribe una actividad antes de agregarla.";
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        estado.itinerarioFamiliar.push({
+          id: "fam-" + Date.now(),
+          dia: document.getElementById("fam-dia").value,
+          actividad: act,
+          edad: document.getElementById("fam-edad").value,
+          completada: false
+        });
+        document.getElementById("fam-actividad").value = "";
+        renderItinerarioFamiliar();
+        mostrarFeedback("Actividad familiar agregada.");
+      });
+
+      document.getElementById("lista-itinerario-familiar").addEventListener("click", function (e) {
+        var btnT = e.target.closest(".btn-toggle-fam");
+        var btnD = e.target.closest(".btn-del-fam");
+        if (btnT) {
+          var item = estado.itinerarioFamiliar.find(function (x) { return x.id === btnT.getAttribute("data-id"); });
+          if (item) item.completada = !item.completada;
+          renderItinerarioFamiliar();
+        } else if (btnD) {
+          estado.itinerarioFamiliar = estado.itinerarioFamiliar.filter(function (x) { return x.id !== btnD.getAttribute("data-id"); });
+          renderItinerarioFamiliar();
+          mostrarFeedback("Actividad eliminada.");
+        }
+      });
+
+      /* =========================================================
+         PANTALLA 3: VIAJEROS FRECUENTES
+      ========================================================== */
+      var nombresMeses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+
+      function actualizarIndicadorPendientes() {
+        var total = 0;
+        var pendientes = 0;
+        estado.proximosViajes.forEach(function (v) {
+          v.tareas.forEach(function (t) {
+            total += 1;
+            if (!t.hecha) pendientes += 1;
+          });
+        });
+
+        var completadas = total - pendientes;
+        var pct = total === 0 ? 100 : Math.round((completadas / total) * 100);
+        document.getElementById("contador-pendientes").textContent = String(pendientes);
+        document.getElementById("barra-progreso-tareas").style.width = pct + "%";
+        document.getElementById("texto-progreso-tareas").textContent = completadas + " de " + total + " completadas (" + pct + "%)";
+        actualizarResumenGlobal();
+      }
+
+      function buscarViajePorFecha(fechaISO) {
+        return estado.proximosViajes.find(function (v) {
+          return fechaISO >= v.inicio && fechaISO <= v.fin;
+        });
+      }
+
+      function renderCalendario() {
+        var anio = estado.anioCalendario;
+        var mes = estado.mesCalendario;
+        var grid = document.getElementById("grid-calendario");
+        document.getElementById("etiqueta-mes-calendario").textContent = nombresMeses[mes] + " " + anio;
+
+        var primerDia = new Date(anio, mes, 1).getDay();
+        var offset = primerDia === 0 ? 6 : primerDia - 1;
+        var diasMes = new Date(anio, mes + 1, 0).getDate();
+        var celdas = [];
+
+        for (var i = 0; i < offset; i++) celdas.push("<span class='cal-empty' aria-hidden='true'></span>");
+
+        for (var d = 1; d <= diasMes; d++) {
+          var fechaISO = anio + "-" + String(mes + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+          var viaje = buscarViajePorFecha(fechaISO);
+          celdas.push(
+            "<button type='button' class='cal-day " + (viaje ? "has-trip" : "") + "' data-fecha='" + fechaISO + "'>" +
+              "<span>" + d + "</span>" +
+              (viaje ? "<small class='cal-dot' title='" + viaje.destino + "'></small>" : "") +
+            "</button>"
+          );
+        }
+        grid.innerHTML = celdas.join("");
+      }
+
+      function renderProximosViajes() {
+        var contenedor = document.getElementById("lista-proximos-viajes");
+        var selector = document.getElementById("selector-viaje-itinerario");
+        document.getElementById("contador-proximos").textContent = estado.proximosViajes.length + " viajes";
+
+        contenedor.innerHTML = estado.proximosViajes.map(function (v) {
+          var pend = v.tareas.filter(function (t) { return !t.hecha; }).length;
+          var activo = v.id === estado.viajeSeleccionadoId;
+          return (
+            "<article class='trip-card " + (activo ? "is-selected-trip" : "") + "'>" +
+              "<div><strong>" + v.destino + "</strong><span class='mini-meta'>" + v.inicio + " al " + v.fin + " • " + v.proposito + "</span></div>" +
+              "<div class='trip-card-right'>" +
+                "<span class='pending-pill'>" + pend + " pendientes</span>" +
+                "<button type='button' class='btn btn-small btn-outline btn-ver-itinerario' data-id='" + v.id + "'>Ver</button>" +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+
+        selector.innerHTML = estado.proximosViajes.map(function (v) {
+          return "<option value='" + v.id + "'" + (v.id === estado.viajeSeleccionadoId ? " selected" : "") + ">" + v.destino + " (" + v.inicio + ")</option>";
+        }).join("");
+      }
+
+      function renderTareasPersonalizadas() {
+        var contenedor = document.getElementById("lista-tareas-personalizadas");
+        var viaje = estado.proximosViajes.find(function (v) { return v.id === estado.viajeSeleccionadoId; });
+        if (!viaje || viaje.tareas.length === 0) {
+          contenedor.innerHTML = "<p class='empty-state'>No hay actividades registradas para este viaje.</p>";
+          return;
+        }
+        contenedor.innerHTML = viaje.tareas.map(function (t) {
+          return (
+            "<article class='task-item " + (t.hecha ? "is-done" : "") + "'>" +
+              "<label class='task-check'>" +
+                "<input type='checkbox' class='chk-tarea' data-id='" + t.id + "'" + (t.hecha ? " checked" : "") + ">" +
+                "<span class='task-time'>" + t.hora + "</span>" +
+                "<span class='task-text'>" + t.texto + "</span>" +
+              "</label>" +
+              "<button type='button' class='btn btn-small btn-outline btn-del-tarea' data-id='" + t.id + "'>Quitar</button>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      function renderHistorialViajes() {
+        document.getElementById("lista-historial-viajes").innerHTML = estado.historialViajes.map(function (h) {
+          return (
+            "<article class='history-item'>" +
+              "<div><strong>" + h.destino + "</strong><span class='mini-meta'>" + h.fechas + " • " + h.motivo + "</span><p class='history-note'>" + h.nota + "</p></div>" +
+              "<button type='button' class='btn btn-small btn-outline btn-repetir-viaje' data-destino='" + h.destino + "'>Reprogramar</button>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      document.getElementById("btn-mes-anterior").addEventListener("click", function () {
+        estado.mesCalendario -= 1;
+        if (estado.mesCalendario < 0) { estado.mesCalendario = 11; estado.anioCalendario -= 1; }
+        renderCalendario();
+      });
+
+      document.getElementById("btn-mes-siguiente").addEventListener("click", function () {
+        estado.mesCalendario += 1;
+        if (estado.mesCalendario > 11) { estado.mesCalendario = 0; estado.anioCalendario += 1; }
+        renderCalendario();
+      });
+
+      document.getElementById("grid-calendario").addEventListener("click", function (e) {
+        var btn = e.target.closest(".cal-day");
+        if (!btn) return;
+        var fecha = btn.getAttribute("data-fecha");
+        var viaje = buscarViajePorFecha(fecha);
+        var detalle = document.getElementById("detalle-dia-calendario");
+        if (viaje) {
+          estado.viajeSeleccionadoId = viaje.id;
+          renderProximosViajes();
+          renderTareasPersonalizadas();
+          detalle.innerHTML = "<strong>" + viaje.destino + "</strong> (" + viaje.inicio + " al " + viaje.fin + ") — " + viaje.proposito + ".";
+          mostrarFeedback("Itinerario de " + viaje.destino + " cargado.");
+        } else {
+          detalle.textContent = "Sin viajes para el " + fecha + ".";
+        }
+      });
+
+      document.getElementById("lista-proximos-viajes").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-ver-itinerario");
+        if (!btn) return;
+        estado.viajeSeleccionadoId = btn.getAttribute("data-id");
+        renderProximosViajes();
+        renderTareasPersonalizadas();
+      });
+
+      document.getElementById("selector-viaje-itinerario").addEventListener("change", function (e) {
+        estado.viajeSeleccionadoId = e.target.value;
+        renderProximosViajes();
+        renderTareasPersonalizadas();
+      });
+
+      document.getElementById("form-tarea-itinerario").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var desc = document.getElementById("tarea-descripcion").value.trim();
+        var err = document.getElementById("error-tarea-itinerario");
+        if (!desc) {
+          err.textContent = "Escribe una actividad para añadirla.";
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+        var viaje = estado.proximosViajes.find(function (v) { return v.id === estado.viajeSeleccionadoId; });
+        if (!viaje) return;
+        viaje.tareas.push({ id: "t-" + Date.now(), hora: document.getElementById("tarea-hora").value || "09:00", texto: desc, hecha: false });
+        document.getElementById("tarea-descripcion").value = "";
+        renderProximosViajes();
+        renderTareasPersonalizadas();
+        actualizarIndicadorPendientes();
+        mostrarFeedback("Pendiente agregado.");
+      });
+
+      document.getElementById("lista-tareas-personalizadas").addEventListener("change", function (e) {
+        if (!e.target.classList.contains("chk-tarea")) return;
+        var viaje = estado.proximosViajes.find(function (v) { return v.id === estado.viajeSeleccionadoId; });
+        var tarea = viaje && viaje.tareas.find(function (t) { return t.id === e.target.getAttribute("data-id"); });
+        if (tarea) {
+          tarea.hecha = e.target.checked;
+          renderProximosViajes();
+          renderTareasPersonalizadas();
+          actualizarIndicadorPendientes();
+        }
+      });
+
+      document.getElementById("lista-tareas-personalizadas").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-del-tarea");
+        if (!btn) return;
+        var viaje = estado.proximosViajes.find(function (v) { return v.id === estado.viajeSeleccionadoId; });
+        if (!viaje) return;
+        viaje.tareas = viaje.tareas.filter(function (t) { return t.id !== btn.getAttribute("data-id"); });
+        renderProximosViajes();
+        renderTareasPersonalizadas();
+        actualizarIndicadorPendientes();
+        mostrarFeedback("Actividad eliminada.");
+      });
+
+      document.getElementById("btn-abrir-nuevo-viaje").addEventListener("click", function () {
+        document.getElementById("panel-nuevo-viaje").hidden = false;
+        document.getElementById("nuevo-destino").focus();
+      });
+
+      document.getElementById("btn-cerrar-nuevo-viaje").addEventListener("click", function () {
+        document.getElementById("panel-nuevo-viaje").hidden = true;
+      });
+
+      document.getElementById("form-nuevo-viaje").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var destino = document.getElementById("nuevo-destino").value.trim();
+        var inicio = document.getElementById("nueva-fecha-inicio").value;
+        var fin = document.getElementById("nueva-fecha-fin").value;
+        var err = document.getElementById("error-nuevo-viaje");
+
+        if (!destino || !inicio || !fin) {
+          err.textContent = "Completa el destino y las fechas.";
+          err.hidden = false;
+          return;
+        }
+        if (fin < inicio) {
+          err.textContent = "La fecha de regreso debe ser posterior o igual a la de inicio.";
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+
+        var nuevoId = "viaje-" + Date.now();
+        estado.proximosViajes.push({
+          id: nuevoId,
+          destino: destino,
+          inicio: inicio,
+          fin: fin,
+          proposito: document.getElementById("nuevo-proposito").value,
+          tareas: [{ id: "t-" + Date.now(), hora: "08:00", texto: "Confirmar documentos y vuelo", hecha: false }]
+        });
+        estado.viajeSeleccionadoId = nuevoId;
+        var partes = inicio.split("-");
+        estado.anioCalendario = Number(partes[0]);
+        estado.mesCalendario = Number(partes[1]) - 1;
+
+        document.getElementById("nuevo-destino").value = "";
+        document.getElementById("panel-nuevo-viaje").hidden = true;
+        renderCalendario();
+        renderProximosViajes();
+        renderTareasPersonalizadas();
+        actualizarIndicadorPendientes();
+        mostrarFeedback("Viaje a \"" + destino + "\" guardado.");
+      });
+
+      document.getElementById("lista-historial-viajes").addEventListener("click", function (e) {
+        var btn = e.target.closest(".btn-repetir-viaje");
+        if (!btn) return;
+        document.getElementById("panel-nuevo-viaje").hidden = false;
+        document.getElementById("nuevo-destino").value = btn.getAttribute("data-destino");
+        document.getElementById("nueva-fecha-inicio").focus();
+        mostrarFeedback("Destino cargado para reprogramar.");
+      });
+
+      /* =========================================================
+         ASISTENTE RUTABOT
+      ========================================================== */
+      function generarRespuestaBot(consulta, presupuesto, disponibilidad, estilo) {
+        var t = consulta.toLowerCase();
+        var destino = "Cusco y Valle Sagrado";
+        var lista = [
+          "Rutas de caminata accesibles y miradores gratuitos.",
+          "Hostales céntricos con buena ubicación para ahorrar transporte."
+        ];
+
+        if (t.indexOf("playa") !== -1 || t.indexOf("surf") !== -1) {
+          destino = presupuesto === "económico" ? "Playas de Máncora" : "Playa del Carmen";
+          lista = [
+            "Clase introductoria de surf y tarde en la costa.",
+            "Alojamiento cercano a la playa adaptado a tu presupuesto."
+          ];
+        } else if (t.indexOf("niño") !== -1 || t.indexOf("familia") !== -1 || estilo === "familia") {
+          destino = "Paracas y Resort Bahía Segura";
+          lista = [
+            "Hospedaje con seguridad 24/7 y piscina infantil.",
+            "Excursión tranquila en bote ideal para todas las edades."
+          ];
+        } else if (t.indexOf("negocio") !== -1 || t.indexOf("ejecutiv") !== -1 || estilo === "eficiencia") {
+          destino = "Bogotá (Itinerario Ejecutivo)";
+          lista = [
+            "Hotel a pocos minutos de la zona empresarial para ahorrar tiempo.",
+            "Espacio libre al cierre del día para cena sin contratiempos."
+          ];
+        }
+
+        return {
+          destino: destino,
+          resumen: "Para un presupuesto " + presupuesto + " y " + disponibilidad + ", te sugiero " + destino + ":",
+          lista: lista
+        };
+      }
+
+      document.querySelectorAll(".quick-prompt-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.getElementById("input-consulta-bot").value = btn.getAttribute("data-prompt");
+          document.getElementById("input-consulta-bot").focus();
+        });
+      });
+
+      document.getElementById("form-rutabot").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var input = document.getElementById("input-consulta-bot");
+        var consulta = input.value.trim();
+        var err = document.getElementById("error-rutabot");
+        if (!consulta) {
+          err.textContent = "Escribe tu consulta antes de solicitar recomendaciones.";
+          err.hidden = false;
+          return;
+        }
+        err.hidden = true;
+
+        var feed = document.getElementById("historial-rutabot");
+        var userMsg = document.createElement("article");
+        userMsg.className = "chat-message user-message";
+        userMsg.innerHTML = "<p class='chat-author'>Tú</p><p></p>";
+        userMsg.querySelector("p:last-child").textContent = consulta;
+        feed.appendChild(userMsg);
+
+        var rec = generarRespuestaBot(
+          consulta,
+          document.getElementById("bot-presupuesto").value,
+          document.getElementById("bot-disponibilidad").value,
+          document.getElementById("bot-estilo").value
+        );
+
+        var botMsg = document.createElement("article");
+        botMsg.className = "chat-message bot-message";
+        botMsg.innerHTML =
+          "<p class='chat-author'>RutaBot • Recomendación</p>" +
+          "<p>" + rec.resumen + "</p>" +
+          "<ul class='bot-suggestion-list'><li>" + rec.lista[0] + "</li><li>" + rec.lista[1] + "</li></ul>" +
+          "<p class='mini-meta'>Sin reservas automáticas: tú decides si aplicas esta sugerencia.</p>" +
+          "<div class='bot-card-actions'>" +
+            "<button type='button' class='btn btn-small btn-accent btn-usar-sugerencia' data-destino='" + rec.destino + "' data-actividad='" + rec.lista[0] + "'>Usar recomendación</button>" +
+            "<button type='button' class='btn btn-small btn-outline btn-descartar-sugerencia'>Descartar</button>" +
+          "</div>";
+
+        feed.appendChild(botMsg);
+        feed.scrollTop = feed.scrollHeight;
+        input.value = "";
+        mostrarFeedback("RutaBot respondió con nuevas sugerencias.");
+      });
+
+      document.getElementById("historial-rutabot").addEventListener("click", function (e) {
+        var btnUsar = e.target.closest(".btn-usar-sugerencia");
+        var btnDescartar = e.target.closest(".btn-descartar-sugerencia");
+
+        if (btnUsar) {
+          var destino = btnUsar.getAttribute("data-destino");
+          var actividad = btnUsar.getAttribute("data-actividad");
+          if (estado.pantallaActiva === "pantalla-familias") {
+            estado.itinerarioFamiliar.push({ id: "fam-" + Date.now(), dia: "Día 2", actividad: destino + ": " + actividad, edad: "Todas las edades", completada: false });
+            renderItinerarioFamiliar();
+            mostrarFeedback("Sugerencia añadida al itinerario familiar.");
+          } else if (estado.pantallaActiva === "pantalla-frecuentes") {
+            var viaje = estado.proximosViajes.find(function (v) { return v.id === estado.viajeSeleccionadoId; });
+            if (viaje) {
+              viaje.tareas.push({ id: "t-" + Date.now(), hora: "14:00", texto: "Sugerencia RutaBot (" + destino + ")", hecha: false });
+              renderProximosViajes();
+              renderTareasPersonalizadas();
+              actualizarIndicadorPendientes();
+              mostrarFeedback("Sugerencia añadida a tu viaje activo.");
+            }
+          } else {
+            mostrarFeedback("Recomendación guardada para tu exploración: " + destino + ".");
+          }
+          btnUsar.textContent = "Aplicada";
+          btnUsar.disabled = true;
+        } else if (btnDescartar) {
+          var card = btnDescartar.closest(".chat-message");
+          if (card) card.classList.add("is-discarded");
+          btnDescartar.textContent = "Descartada";
+          btnDescartar.disabled = true;
+          mostrarFeedback("Recomendación descartada.");
+        }
+      });
+
+      /* INICIALIZACIÓN */
+      renderDestinosJovenes();
+      renderFavoritos();
+      renderRecomendacionesJovenes();
+      renderHotelesFamilias();
+      actualizarContadorComparacion();
+      renderItinerarioFamiliar();
+      renderCalendario();
+      renderProximosViajes();
+      renderTareasPersonalizadas();
+      renderHistorialViajes();
+      actualizarIndicadorPendientes();
+    })();
+  </script>
+</body>
+</html>
